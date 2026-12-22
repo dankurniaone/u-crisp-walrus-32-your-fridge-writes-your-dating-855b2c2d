@@ -6,7 +6,7 @@
 
 [Bounty page](https://make.fun/bounty/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d)
 
-One line, written by the fridge. He apologized to a yogurt he let expire and bought the same flavor to make it up to the brand. The fridge has watched this for years and still gets called the cold one.
+One line, written by the fridge. Every Friday he defrosts dinner for two, eats both servings, and calls it bulking. The fridge is done covering for him.
 
 ## Running it
 

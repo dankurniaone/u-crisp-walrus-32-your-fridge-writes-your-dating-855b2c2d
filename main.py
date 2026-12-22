@@ -1,52 +1,45 @@
 """Write the fridge's dating profile line to entry.txt.
 
-The profile, as the fridge would write it after years of watching
-what actually goes on inside:
-
-    Single, 31: he apologized to a yogurt he let expire, then bought
-    the same flavor to make it up to the brand, and somehow I'm the
-    cold one.
+The fridge has watched the same Friday ritual for months. It is done
+covering for him.
 """
 
 import os
+from pathlib import Path
 
 LINE = (
-    "Single, 31: he apologized to a yogurt he let expire, then bought "
-    "the same flavor to make it up to the brand, and somehow I'm the cold one."
+    "Romantic, well-fed, delusional about portions: Fridays at 7 he "
+    "defrosts dinner for two, eats both servings, and whispers "
+    "'we're bulking' to me. I am his fridge, not his alibi."
 )
+LIMIT = 200
 
 
 def candidate_dirs():
+    dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        yield env_dir
-    yield "/output"
-    yield os.path.join(os.getcwd(), "output")
-
-
-def check_line(line):
-    # The gate wants 1 to 200 characters of real text, one line only.
-    if "\n" in line or not line.strip():
-        raise SystemExit("profile must be one non-empty line")
-    if not 1 <= len(line) <= 200:
-        raise SystemExit(f"profile is {len(line)} characters, limit is 200")
+        dirs.append(Path(env_dir))
+    dirs.append(Path("/output"))
+    dirs.append(Path.cwd() / "output")
+    return dirs
 
 
 def main():
-    check_line(LINE)
+    if not 1 <= len(LINE) <= LIMIT:
+        raise ValueError(f"line is {len(LINE)} characters, limit is {LIMIT}")
     written = []
-    for folder in candidate_dirs():
+    for directory in candidate_dirs():
         try:
-            os.makedirs(folder, exist_ok=True)
-            path = os.path.join(folder, "entry.txt")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
-            written.append(path)
+            directory.mkdir(parents=True, exist_ok=True)
+            target = directory / "entry.txt"
+            target.write_text(LINE + "\n", encoding="utf-8")
+            written.append(str(target))
         except OSError:
             continue
     if not written:
-        raise SystemExit("could not write entry.txt anywhere")
-    print(written[0])
+        raise OSError("could not write entry.txt to any output directory")
+    print(f"wrote {len(LINE)} characters to {', '.join(written)}")
 
 
 if __name__ == "__main__":
